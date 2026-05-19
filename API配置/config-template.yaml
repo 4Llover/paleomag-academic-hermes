@@ -1,0 +1,107 @@
+# ═══════════════════════════════════════════════════════════════
+# 古地磁学术助手 — Hermes Agent 配置模板
+# 版本: v0.12.0+
+# 使用方法: 
+#   1. 先填好 API配置/密钥收集表.txt 中的所有密钥
+#   2. 用 hermes config set 命令逐一配置
+#   3. 或直接复制此文件到 ~/.hermes/config.yaml 并替换 YOUR_xxx
+# ═══════════════════════════════════════════════════════════════
+
+version: 23
+
+# ── 主模型配置 ──────────────────────────────────────────────
+# DeepSeek: 最便宜，日常对话首选
+# 智谱 GLM-4-flash: 免费，视觉/压缩用
+providers:
+  deepseek:
+    type: openai
+    api_key: "YOUR_DEEPSEEK_API_KEY"    # sk-xxx，从 platform.deepseek.com 获取
+    base_url: "https://api.deepseek.com/v1"
+    models:
+      - id: deepseek-chat
+        name: "DeepSeek Chat"
+        max_tokens: 8192
+      - id: deepseek-reasoner
+        name: "DeepSeek Reasoner"
+        max_tokens: 8192
+
+  zhipu:
+    type: openai
+    api_key: "YOUR_ZHIPU_API_KEY"       # xxxxxx.yyyyyy，从 open.bigmodel.cn 获取
+    base_url: "https://open.bigmodel.cn/api/paas/v4"
+    models:
+      - id: glm-4-flash
+        name: "GLM-4 Flash (免费)"
+        max_tokens: 8192
+
+# 主模型
+model:
+  provider: deepseek
+  model: deepseek-chat
+
+# 辅助模型（压缩/摘要/视觉）
+auxiliary_model:
+  provider: zhipu
+  model: glm-4-flash
+
+# Fallback 顺序
+fallback:
+  - provider: zhipu
+    model: glm-4-flash
+
+# ── 工作目录 ────────────────────────────────────────────────
+# 改成你自己的工作目录路径
+working_directory: "/mnt/c/Users/YOUR_USERNAME/Desktop/Hermes"
+
+# ── 终端 ────────────────────────────────────────────────────
+terminal:
+  backend: local
+  persistent_shell: true
+  timeout: 180
+
+# ── Agent ───────────────────────────────────────────────────
+agent:
+  max_turns: 80
+  reasoning_effort: medium
+
+# ── 记忆 ────────────────────────────────────────────────────
+memory:
+  enabled: true
+
+# ── 网页搜索 ────────────────────────────────────────────────
+search:
+  primary: tavily
+  tavily:
+    api_key: "YOUR_TAVILY_API_KEY"      # 从 tavily.com 获取，免费1000次/月
+
+# ── 浏览器 ──────────────────────────────────────────────────
+browser:
+  enabled: true
+  backend: local
+
+# ── Zotero 文献管理 ─────────────────────────────────────────
+# 注册 zotero.org 后在 Settings → Feeds/API 创建密钥
+zotero:
+  user_id: "YOUR_ZOTERO_USER_ID"        # 数字ID，在 zotero.org/settings/keys 页面查看
+  api_key: "YOUR_ZOTERO_API_KEY"        # 创建密钥时显示
+
+# ── Gateway ─────────────────────────────────────────────────
+gateway:
+  enabled: true
+  port: 8642
+
+# ── 委托 ────────────────────────────────────────────────────
+delegation:
+  max_concurrent_children: 5
+  max_spawn_depth: 2
+  orchestrator_enabled: true
+
+# ── 插件 ────────────────────────────────────────────────────
+plugins:
+  disk_cleanup:
+    enabled: true
+
+# ═══════════════════════════════════════════════════════════════
+# 配置完成后运行: hermes doctor
+# 检查所有服务是否正常
+# ═══════════════════════════════════════════════════════════════

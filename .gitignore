@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.hermes/
+*.bak
+dist/
+build/
+*.egg-info/
+.env

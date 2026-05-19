@@ -1,0 +1,66 @@
+# ============================================
+# Hermes API 密钥收集表
+# ============================================
+# 用法：
+#   1. 按照「API配置清单.md」的指引注册各个服务
+#   2. 把获取到的密钥填在下面对应位置
+#   3. 填完后把整个文件保存好（不要发给别人！）
+#   4. 然后请男朋友帮你执行配置命令
+# ============================================
+
+
+# --- 必填项 ---
+
+# 1. DeepSeek API
+#    注册地址：https://platform.deepseek.com
+#    格式示例：sk-a1b2c3d4e5f6g7h8i9j0
+DEEPSEEK_API_KEY=______________________________
+
+# 2. 智谱AI (GLM-4-flash)
+#    注册地址：https://open.bigmodel.cn
+#    格式示例：1234567890.abcdefg12345
+ZHIPU_API_KEY=______________________________
+
+# 3. Tavily 网络搜索
+#    注册地址：https://tavily.com
+#    格式示例：tvly-AbCdEfGhIjKlMnOpQrSt
+TAVILY_API_KEY=______________________________
+
+
+# --- 推荐项 ---
+
+# 4. Zotero（文献管理，可选）
+#    注册地址：https://www.zotero.org
+#    用户ID：纯数字
+#    格式示例：12345678
+ZOTERO_USER_ID=______________________________
+#    API密钥：字母数字混合
+#    格式示例：AbCdEfGhIjKlMnOpQrStUv
+ZOTERO_API_KEY=______________________________
+
+
+# --- 可选项 ---
+
+# 5. GitHub Token（代码协作，可选）
+#    申请地址：https://github.com/settings/tokens
+#    格式示例：ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxx
+GITHUB_TOKEN=______________________________
+
+# 6. Brave Search（备用搜索，可选）
+#    注册地址：https://brave.com/search/api
+BRAVE_API_KEY=______________________________
+
+# 7. OpenRouter（多模型访问，可选）
+#    注册地址：https://openrouter.ai
+#    格式示例：sk-or-v1-xxxxxxxxxxxxxxxx
+OPENROUTER_API_KEY=______________________________
+
+# 8. ElevenLabs（语音合成，可选）
+#    注册地址：https://elevenlabs.io
+ELEVENLABS_API_KEY=______________________________
+
+
+# ============================================
+# 填完后请保存此文件！
+# 然后把文件发给男朋友，他会帮你配置。
+# ============================================
